@@ -1,0 +1,15 @@
+services:
+  backup-api:
+    build: .
+    image: single-disk-backup-api:1.0.0
+    container_name: single-disk-backup-api
+    ports:
+      - "8000:8000"
+    environment:
+      # 盘大小 = BLOCK_COUNT * 4096，默认 256 块 = 1 MiB
+      BLOCK_COUNT: "256"
+      DATA_DIR: "/data"
+    volumes:
+      # 盘文件、状态、备份单快照全部落在本地目录，容器重建不丢数据
+      - ./data:/data
+    restart: unless-stopped
