@@ -3,6 +3,7 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     DATA_DIR=/data \
+    IMAGES_DIR=/images \
     BLOCK_COUNT=256
 
 WORKDIR /srv
@@ -12,8 +13,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
 
-RUN mkdir -p /data
-VOLUME ["/data"]
+RUN mkdir -p /data /images
+VOLUME ["/data", "/images"]
 
 EXPOSE 8000
 

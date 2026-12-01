@@ -1,7 +1,7 @@
 services:
   backup-api:
     build: .
-    image: single-disk-backup-api:1.0.0
+    image: single-disk-backup-api:2.0.0
     container_name: single-disk-backup-api
     ports:
       - "8000:8000"
@@ -9,7 +9,11 @@ services:
       # 盘大小 = BLOCK_COUNT * 4096，默认 256 块 = 1 MiB
       BLOCK_COUNT: "256"
       DATA_DIR: "/data"
+      # 线下裸盘镜像的只读目录（只按文件名取用，提交时复核尺寸与 SHA-256）
+      IMAGES_DIR: "/images"
     volumes:
       # 盘文件、状态、备份单快照全部落在本地目录，容器重建不丢数据
       - ./data:/data
+      # 换基盘镜像目录：只读挂载，服务端只能读不能改
+      - ./images:/images:ro
     restart: unless-stopped
